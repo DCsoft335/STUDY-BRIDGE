@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBridge – Research & CBSE Learning Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&family=Inter:wght=400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <span class="study">Study</span><span class="bridge">Bridge</span>
+  </div>
+  <div class="tab-pills" id="desktopTabs">
+    <button class="active" onclick="setDesktopFocus('both')"><i class="bi bi-layout-split"></i> Split</button>
+    <button onclick="setDesktopFocus('research')"><i class="bi bi-journal-text"></i> Research</button>
+    <button onclick="setDesktopFocus('learn')"><i class="bi bi-book"></i> Learn</button>
+  </div>
+  <div class="topbar-right">
+    <span class="class-badge">Class XII</span>
+    <span style="color:var(--slate);font-size:0.78rem">CBSE 2025-26</span>
+  </div>
+</div>
+
+<div class="mobile-tabs" id="mobileTabs">
+  <button class="active" onclick="mobileTab('left', this)"><i class="bi bi-journal-text"></i> Research</button>
+  <button onclick="mobileTab('right', this)"><i class="bi bi-book"></i> CBSE Portal</button>
+</div>
+
+<div class="split-wrap" id="splitWrap">
+
+  <div class="panel-left mobile-show" id="panelLeft">
+
+    <div class="panel-header">
+      <div class="panel-title research"><i class="bi bi-journal-text"></i> Research Studio</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn-ghost" onclick="clearResearch()"><i class="bi bi-trash3"></i></button>
+        <button class="btn-ghost" onclick="copyResearch()"><i class="bi bi-clipboard"></i></button>
+      </div>
+    </div>
+
+    <div class="research-meta" id="researchMeta">
+      <span class="meta-tag active" onclick="toggleTag(this, 'Physics')">Physics</span>
+      <span class="meta-tag" onclick="toggleTag(this, 'Chemistry')">Chemistry</span>
+      <span class="meta-tag" onclick="toggleTag(this, 'Maths')">Maths</span>
+      <span class="meta-tag" onclick="toggleTag(this, 'Biology')">Biology</span>
+      <span class="meta-tag" onclick="toggleTag(this, 'JEE')">JEE</span>
+      <span class="meta-tag" onclick="toggleTag(this, 'NEET')">NEET</span>
+    </div>
+
+    <textarea class="research-textarea" id="researchText"
+      placeholder="Paste your research content, textbook extract, notes, or any study material here...
+
+For example:
+• NCERT chapter paragraphs
+• Research paper abstracts
+• Your own handwritten notes typed out
+• Exam solutions
+
+Use the 'Extract Key Points' button below to auto-summarize the key concepts."></textarea>
+
+    <div class="highlights-box" id="highlightsBox">
+      <div class="highlight-title"><i class="bi bi-stars"></i> Key Points Extracted</div>
+      <div id="highlightsList"></div>
+    </div>
+
+    <div class="research-toolbar">
+      <span class="word-count" id="wordCount">0 words · 0 chars</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-ghost" onclick="toggleHighlights()"><i class="bi bi-stars"></i> Extract Key Points</button>
+        <button class="btn-amber" onclick="saveResearch()"><i class="bi bi-bookmark-fill"></i> Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-divider" id="divider"></div>
+
+  <div class="panel-right" id="panelRight">
+
+    <div class="portal-search">
+      <div class="search-wrap">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search chapters, topics, formulas..." oninput="filterChapters()" />
+      </div>
+      <button class="btn-ghost" onclick="filterChapters()"><i class="bi bi-funnel"></i></button>
+    </div>
+
+    <div class="subject-nav" id="subjectNav">
+      <button class="subj-tab active" onclick="loadSubject('physics', this)">⚡ Physics</button>
+      <button class="subj-tab" onclick="loadSubject('chemistry', this)">🧪 Chemistry</button>
+      <button class="subj-tab" onclick="loadSubject('maths', this)">∑ Maths</button>
+      <button class="subj-tab" onclick="loadSubject('biology', this)">🧬 Biology</button>
+      <button class="subj-tab" onclick="loadSubject('english', this)">📖 English</button>
+      <button class="subj-tab" onclick="loadSubject('cs', this)">💻 Comp. Sci.</button>
+    </div>
+
+    <div class="portal-content" id="portalContent">
+      </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
